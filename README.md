@@ -43,6 +43,7 @@ The application is a scheduled batch job, not a daemon or always-on server. A us
 - [Development roadmap](docs/DEVELOPMENT_ROADMAP.md)
 - [Development workflow and local quality pipeline](docs/DEVELOPMENT_WORKFLOW.md)
 - [Versioning and Git-only releases](docs/VERSIONING_AND_RELEASES.md)
+- [AI evaluation and testing strategy](docs/AI_EVALUATION_AND_TESTING.md)
 
 ## Status
 
