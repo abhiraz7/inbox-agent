@@ -12,7 +12,7 @@ This is an intentional architecture choice, not a rejection of agent frameworks.
 |---|---|---|
 | OpenClaw | A full local assistant platform with a long-running Gateway, agent runtime, sessions, tools, channels, plugins and scheduling | Too broad for v1; useful to study later for channel integration, tool policy, session lifecycle and agent runtime design |
 | Muse | The name is used for Meta's Muse models/Model API and for the Muse coding-agent runtime integration in OpenClaw; these are not the same thing | Not a local inference option. The Meta Model API is a hosted model service; the OpenClaw Muse runtime is a coding-agent harness with its own execution and approval model |
-| Claude Agent SDK | Anthropic's SDK for building agents using Claude's model and tool loop | Not suitable for the $0 local-inference runtime; useful to study as an example of a managed agent loop, but it introduces Anthropic model-service dependency |
+| Claude Agent SDK | Anthropic's SDK for building agents using Claude's model and tool loop | Not suitable for the v1 runtime because inference is remote; useful to study as an example of a managed agent loop |
 | Claude Code | Anthropic's coding agent for developer workflows | Use manually during development for documentation review, architecture critique and debugging; do not embed it into the inbox runtime |
 | Ollama | Local model runner exposing a local inference interface | Suitable inference backend for the constrained local classification and drafting tasks; it is not an agent framework |
 | Plain Python | Explicit orchestration, deterministic rules, persistence and review flow | Best fit for v1 because every state transition and external side effect remains visible and testable |
@@ -49,7 +49,7 @@ Use it manually for:
 - reviewing test plans and failure scenarios;
 - debugging difficult issues when local tools are insufficient.
 
-Do not assume a Claude Pro subscription is an API allowance. Anthropic's current documentation distinguishes subscription usage and API usage, and its authentication/legal guidance restricts third-party products from collecting or intermediating Claude account credentials. Keep Claude out of the application's runtime and do not automate browser sessions or reuse subscription tokens.
+Claude's current help documentation says Claude Agent SDK and `claude -p` can, in supported sign-in modes, draw from a Claude plan's subscription limits; that is distinct from ordinary API-key billing. However, this project explicitly excludes cloud inference and requires the inbox workflow to work without Claude being available. Therefore use Claude Pro interactively as a developer tool, not as a runtime fallback. Do not automate browser sessions, extract subscription tokens, or build a product that intermediates Claude credentials. Check Anthropic's current plan and legal documentation before using subscription authentication in any separate personal automation.
 
 ## Reconsideration criteria
 
@@ -82,5 +82,5 @@ This project should teach the underlying concepts without hiding them behind a f
 - OpenClaw Muse runtime plugin: https://docs.openclaw.ai/plugins/muse
 - Meta Model API agent frameworks: https://dev.meta.ai/docs/agent-frameworks
 - Claude Agent SDK: https://docs.anthropic.com/en/docs/agents-and-tools/claude-agent-sdk/overview
-- Claude Pro pricing and plan details: https://claude.com/pricing
+- Claude Agent SDK with Claude plans: https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan\n- Claude Pro pricing and plan details: https://claude.com/pricing
 - Anthropic Claude Code legal and authentication guidance: https://code.claude.com/docs/en/legal-and-compliance
