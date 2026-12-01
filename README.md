@@ -41,6 +41,8 @@ The application is a scheduled batch job, not a daemon or always-on server. A us
 - [Security model](docs/SECURITY.md)
 - [Local model strategy](docs/LOCAL_MODEL_STRATEGY.md)
 - [Development roadmap](docs/DEVELOPMENT_ROADMAP.md)
+- [Development workflow and local quality pipeline](docs/DEVELOPMENT_WORKFLOW.md)
+- [Versioning and Git-only releases](docs/VERSIONING_AND_RELEASES.md)
 
 ## Status
 
